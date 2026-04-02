@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar — NTDev</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- fundo -->
+  <div class="bg"></div>
+  <div class="grade"></div>
+  <div class="blob b1"></div>
+  <div class="blob b2"></div>
+  <div class="blob b3"></div>
+
+  <!-- wrapper do painel -->
+  <div class="wrap">
+
+    <!-- efeitos externos do painel -->
+    <div class="anel-halo"></div>
+    <div class="anel-brilho"></div>
+    <div class="anel-borda"></div>
+
+    <!-- painel principal -->
+    <div class="painel">
+
+      <!-- camadas de luz internas -->
+      <div class="luz-base"></div>
+      <div class="luz-quente"></div>
+      <div class="luz-fria"></div>
+      <div class="luz-giro"></div>
+
+      <!-- cantos decorativos -->
+      <span class="canto ct"></span>
+      <span class="canto cb"></span>
+
+      <!-- logo / marca -->
+      <div class="marca">
+        <div class="marca-icone">
+          <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M14 2L16.8 9.2H24.5L18.4 13.6L20.7 21L14 16.8L7.3 21L9.6 13.6L3.5 9.2H11.2L14 2Z" fill="url(#g1)"/>
+            <defs>
+              <linearGradient id="g1" x1="3.5" y1="2" x2="24.5" y2="21" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#f0d080"/>
+                <stop offset="1" stop-color="#a07830"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <h1 class="marca-nome">Portal <span>NTDev</span></h1>
+        <p class="marca-slogan">acesso exclusivo</p>
+      </div>
+
+      <!-- abas login / cadastro -->
+      <div class="abas" id="abas">
+        <div class="aba-pill" id="abaPill"></div>
+        <button class="aba ativa" id="abaEntrar" onclick="trocarAba('entrar')">Entrar</button>
+        <button class="aba" id="abaCriar"  onclick="trocarAba('criar')">Cadastrar</button>
+      </div>
+
+      <!-- tela de sucesso (oculta) -->
+      <div class="tela-ok" id="telaOk">
+        <div class="ok-icone">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+            <path d="M6 16L13 23L26 9" stroke="#60c090" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <p class="ok-titulo" id="okTitulo">Bem-vindo!</p>
+        <p class="ok-msg"    id="okMsg">Redirecionando...</p>
+      </div>
+
+      <!-- ===== FORM ENTRAR ===== -->
+      <div class="secao ativa" id="secaoEntrar">
+
+        <div class="campo">
+          <label for="eEmail">E-mail</label>
+          <div class="campo-inner">
+            <svg class="campo-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="3"/>
+              <path d="m2 7 10 7 10-7"/>
+            </svg>
+            <input type="email" id="eEmail" placeholder="voce@email.com">
+          </div>
+          <span class="erro" id="erroEEmail">E-mail inválido.</span>
+        </div>
+
+        <div class="campo">
+          <label for="eSenha">Senha</label>
+          <div class="campo-inner">
+            <svg class="campo-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+            <input type="password" id="eSenha" placeholder="••••••••">
+            <button class="olho" type="button" onclick="verSenha('eSenha', this)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+          <span class="erro" id="erroESenha">Informe sua senha.</span>
+        </div>
+
+        <button class="btn-principal" id="btnEntrar" onclick="submitEntrar()">
+          <span class="brilho-btn"></span>
+          <span class="rotulo">Entrar na conta</span>
+          <span class="loading-pts"><i></i><i></i><i></i></span>
+        </button>
+
+        <div class="separador">ou continue com</div>
+
+        <div class="sociais">
+          <button class="btn-social">
+            <!-- google -->
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path fill="#EA4335" d="M5.27 9.76A7.08 7.08 0 0 1 12 4.9c1.84 0 3.49.68 4.76 1.79l3.56-3.56A12 12 0 0 0 12 .9C7.54.9 3.75 3.3 1.7 6.87l3.57 2.89z"/>
+              <path fill="#34A853" d="M16.04 18.01A7.08 7.08 0 0 1 12 19.1c-2.91 0-5.43-1.75-6.64-4.3l-3.56 2.85A12 12 0 0 0 12 23.1c2.77 0 5.4-.93 7.45-2.73l-3.41-2.36z"/>
+              <path fill="#FBBC05" d="M19.45 20.37A12 12 0 0 0 24 12.1c0-.74-.07-1.4-.18-2.02H12v4.26h6.76a5.74 5.74 0 0 1-2.33 3.61l3.02 2.42z"/>
+              <path fill="#EA4335" d="M5.36 14.8A7.1 7.1 0 0 1 4.9 12c0-.98.18-1.92.46-2.79L1.7 6.87A12 12 0 0 0 0 12c0 1.88.43 3.65 1.2 5.23l4.16-2.43z"/>
+            </svg>
+            Google
+          </button>
+          <button class="btn-social">
+            <!-- github -->
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.2-.8.1-.8.1-.8 1.3.1 2 1.4 2 1.4 1.2 2 3 1.4 3.8 1.1.1-.8.5-1.4.8-1.7-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.3-3.2-.1-.4-.6-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.7 18 5 18 5c.7 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"/>
+            </svg>
+            GitHub
+          </button>
+        </div>
+
+      </div><!-- /secaoEntrar -->
+
+      <!-- ===== FORM CADASTRO ===== -->
+      <div class="secao" id="secaoCriar">
+
+        <div class="campo">
+          <label for="cNome">Nome Completo</label>
+          <div class="campo-inner">
+            <svg class="campo-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+            </svg>
+            <input type="text" id="cNome" placeholder="João da Silva">
+          </div>
+          <span class="erro" id="erroCNome">Informe nome e sobrenome.</span>
+        </div>
+
+        <div class="campo">
+          <label for="cEmail">E-mail</label>
+          <div class="campo-inner">
+            <svg class="campo-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="3"/>
+              <path d="m2 7 10 7 10-7"/>
+            </svg>
+            <input type="email" id="cEmail" placeholder="voce@email.com">
+          </div>
+          <span class="erro" id="erroCEmail">E-mail inválido.</span>
+        </div>
+
+        <!-- linha dupla: nascimento + telefone -->
+        <div class="linha-dupla">
+          <div class="campo">
+            <label for="cNasc">Nascimento</label>
+            <div class="campo-inner">
+              <svg class="campo-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2"/>
+                <path d="M16 2v4M8 2v4M3 10h18"/>
+              </svg>
+              <input type="date" id="cNasc">
+            </div>
+            <span class="erro" id="erroCNasc">Data inválida.</span>
+          </div>
+
+          <div class="campo">
+            <label for="cFone">Telefone</label>
+            <div class="campo-inner">
+              <svg class="campo-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/>
+              </svg>
+              <input type="tel" id="cFone" placeholder="(11) 99999-9999" oninput="mascaraFone(this)">
+            </div>
+            <span class="erro" id="erroCFone">Telefone inválido.</span>
+          </div>
+        </div>
+
+        <div class="campo">
+          <label for="cSenha">Senha</label>
+          <div class="campo-inner">
+            <svg class="campo-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+            <input type="password" id="cSenha" placeholder="Mínimo 8 caracteres" oninput="forcaSenha(this)">
+            <button class="olho" type="button" onclick="verSenha('cSenha', this)">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+          </div>
+          <div class="barra-forca" id="barraForca">
+            <div class="barra-fill" id="barraFill"></div>
+          </div>
+          <span class="erro" id="erroCSenha">Mínimo 8 caracteres.</span>
+        </div>
+
+        <!-- aceite de termos -->
+        <div class="aceite">
+          <div class="check-custom" id="checkBox" onclick="alternarAceite()">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+              <path d="M2 6L5 9L10 3" stroke="#c9a84c" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <input type="checkbox" id="inputAceite" hidden>
+          <p class="aceite-txt">
+            Li e concordo com os
+            <button class="link-termos" type="button" onclick="abrirTermos()">Termos de Uso e Privacidade</button>
+            da plataforma.
+          </p>
+        </div>
+        <span class="erro" id="erroAceite" style="display:block; margin-top:-10px; margin-bottom:14px;">Aceite os termos para continuar.</span>
+
+        <button class="btn-principal" id="btnCriar" onclick="submitCriar()">
+          <span class="brilho-btn"></span>
+          <span class="rotulo">Criar conta gratuita</span>
+          <span class="loading-pts"><i></i><i></i><i></i></span>
+        </button>
+
+        <div class="separador">ou cadastre-se com</div>
+
+        <div class="sociais">
+          <button class="btn-social">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path fill="#EA4335" d="M5.27 9.76A7.08 7.08 0 0 1 12 4.9c1.84 0 3.49.68 4.76 1.79l3.56-3.56A12 12 0 0 0 12 .9C7.54.9 3.75 3.3 1.7 6.87l3.57 2.89z"/>
+              <path fill="#34A853" d="M16.04 18.01A7.08 7.08 0 0 1 12 19.1c-2.91 0-5.43-1.75-6.64-4.3l-3.56 2.85A12 12 0 0 0 12 23.1c2.77 0 5.4-.93 7.45-2.73l-3.41-2.36z"/>
+              <path fill="#FBBC05" d="M19.45 20.37A12 12 0 0 0 24 12.1c0-.74-.07-1.4-.18-2.02H12v4.26h6.76a5.74 5.74 0 0 1-2.33 3.61l3.02 2.42z"/>
+              <path fill="#EA4335" d="M5.36 14.8A7.1 7.1 0 0 1 4.9 12c0-.98.18-1.92.46-2.79L1.7 6.87A12 12 0 0 0 0 12c0 1.88.43 3.65 1.2 5.23l4.16-2.43z"/>
+            </svg>
+            Google
+          </button>
+          <button class="btn-social">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.2-.8.1-.8.1-.8 1.3.1 2 1.4 2 1.4 1.2 2 3 1.4 3.8 1.1.1-.8.5-1.4.8-1.7-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.3-3.2-.1-.4-.6-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.7 18 5 18 5c.7 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3z"/>
+            </svg>
+            GitHub
+          </button>
+        </div>
+
+      </div><!-- /secaoCriar -->
+
+      <p class="rodape-link" id="rodapeLink"></p>
+
+    </div><!-- /painel -->
+  </div><!-- /wrap -->
+
+  <!-- modal termos -->
+  <div class="modal-fundo" id="modalFundo" onclick="fecharTermos(event)">
+    <div class="modal-caixa">
+
+      <div class="modal-topo">
+        <h2>Termos de <span>Uso</span></h2>
+        <button class="modal-fechar" onclick="fecharTermos()">&times;</button>
+      </div>
+
+      <div class="modal-corpo">
+        <h3>1. Aceitação dos Termos</h3>
+        <p>Ao acessar e utilizar o Portal NTDev, você concorda em cumprir e estar sujeito aos seguintes termos e condições de uso. Caso não concorde com algum destes termos, solicitamos que não utilize nossa plataforma.</p>
+
+        <h3>2. Uso da Plataforma</h3>
+        <p>O Portal NTDev é destinado exclusivamente para uso pessoal e não comercial. Você concorda em não usar a plataforma para qualquer finalidade ilegal ou não autorizada. É proibido transmitir worms, vírus ou qualquer código de natureza destrutiva.</p>
+
+        <h3>3. Conta do Usuário</h3>
+        <p>Para acessar determinadas funcionalidades, você precisará criar uma conta. Você é responsável por manter a confidencialidade de sua senha e por todas as atividades realizadas com ela. Notifique-nos imediatamente sobre qualquer uso não autorizado.</p>
+
+        <h3>4. Privacidade e Proteção de Dados</h3>
+        <p>Seus dados pessoais são tratados em conformidade com a Lei Geral de Proteção de Dados (LGPD — Lei nº 13.709/2018). Coletamos apenas as informações necessárias para a prestação dos serviços e não as compartilhamos com terceiros sem seu consentimento expresso.</p>
+        <p>As informações coletadas incluem: nome completo, e-mail, data de nascimento e telefone — usadas exclusivamente para identificação e comunicação.</p>
+
+        <h3>5. Propriedade Intelectual</h3>
+        <p>Todo o conteúdo disponível na plataforma, incluindo textos, gráficos, logos e imagens, é de propriedade do Portal NTDev e está protegido pelas leis de direitos autorais. Qualquer reprodução sem autorização prévia é vedada.</p>
+
+        <h3>6. Limitação de Responsabilidade</h3>
+        <p>O Portal NTDev não será responsável por danos indiretos, incidentais, especiais ou consequentes resultantes do uso ou da incapacidade de usar os serviços oferecidos.</p>
+
+        <h3>7. Modificações</h3>
+        <p>Reservamos o direito de alterar estes termos a qualquer momento. Mudanças entram em vigor imediatamente após publicação. O uso continuado da plataforma constitui aceite das novas condições.</p>
+
+        <h3>8. Contato</h3>
+        <p>Dúvidas? Fale com a gente: <strong>privacidade@NTDev.com.br</strong></p>
+      </div>
+
+      <div class="modal-rodape">
+        <button class="btn-ghost"   onclick="fecharTermos()">Fechar</button>
+        <button class="btn-aceitar" onclick="aceitarTermos()">Aceitar Termos</button>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
